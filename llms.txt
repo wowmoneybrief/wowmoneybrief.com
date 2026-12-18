@@ -1,6 +1,6 @@
 # WOW Money Brief
 
-> WOW Money Brief — Wealth Over Worry is a daily money podcast from Singapore, about seven minutes per episode, published at 7am Singapore time. Hosts Ally and Jordan cover Bitcoin and crypto prices, US stocks, gold and interest rates, a Singapore Minute (STI, T-bills, SSB, CPF, cost of living), one practical money move, and a What to watch segment on upcoming market events. News and education only, not financial advice. Longer specials run on the 1st and 3rd Tuesday of each month.
+> WOW Money Brief — Wealth Over Worry is a daily money podcast from Singapore, about seven minutes per episode, published around 7am Singapore time. Hosts Ally and Jordan cover Bitcoin and crypto prices, US stocks, gold and interest rates, a Singapore Minute (STI, T-bills, SSB, CPF, cost of living), one practical money move, and a What to watch segment on upcoming market events. News and education only, not financial advice. Longer specials run on the 1st and 3rd Tuesday of each month.
 
 ## Key pages
 
@@ -15,7 +15,7 @@
 
 - Show: WOW Money Brief — Wealth Over Worry (W.O.W.)
 - Hosts: Ally and Jordan
-- Schedule: daily 7am Asia/Singapore; specials 1st and 3rd Tuesday monthly
+- Schedule: daily around 7am Asia/Singapore; specials 1st and 3rd Tuesday monthly
 - Category: Education
 - Contact: hello@wowmoneybrief.com
 - Free starter: the 2027 Money Reset Starter launches 4 January 2027 at playprintplay.com/free; code WOW15 gives 15% off PlayPrintPlay printables.
