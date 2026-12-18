@@ -131,7 +131,7 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 <a class="btn" href="https://open.spotify.com/show/13ciihxE96En8g5uL4Wbpd">🎧 Spotify</a>
 </p>
 <p style="text-align:center">Or press play right here — today&rsquo;s episode:<br>
-<span id="listen"></span><audio id="today-audio" controls preload="none" style="width:100%;max-width:520px;margin-top:8px" src="https://github.com/wowmoneybrief/wowmoneybrief.com/releases/download/audio-2026/ep-bbd23dca-f22e-460c-a501-58116eeb6882.mp3"></audio></p>
+<span id="listen" style="scroll-margin-top:80px"></span><audio id="today-audio" controls preload="metadata" style="width:100%;max-width:520px;margin-top:8px" src="https://github.com/wowmoneybrief/wowmoneybrief.com/releases/download/audio-2026/ep-bbd23dca-f22e-460c-a501-58116eeb6882.mp3"></audio></p>
 <section>
 <h2>Latest episodes</h2>
 <ul class="episodes">
@@ -183,5 +183,12 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 <p><a href="mailto:hello@wowmoneybrief.com">hello@wowmoneybrief.com</a></p>
 </section>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.querySelector('a[href="#listen"]');
+  var a=document.getElementById('today-audio');
+  if(b&&a){b.addEventListener('click',function(){a.play().catch(function(){});});}
+});
+</script>
 </body>
 </html>
