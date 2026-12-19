@@ -7,8 +7,10 @@
 - [Home](https://wowmoneybrief.com/): show overview, today's episode, latest episodes, FAQ.
 - [Episode notes](https://wowmoneybrief.com/episodes.html): written notes for each episode with key numbers, the Singapore Minute, the money move and What to watch items. Updated daily.
 - [YouTube](https://www.youtube.com/@WOWMoneyBrief): full episodes and daily Shorts.
+- [Amazon Music](https://music.amazon.com/podcasts/f902c1e4-7688-4975-9d3a-3bafda5dd741/wow-money-brief): episodes on Amazon Music and Audible.
+- [Subscribe](https://wowmoneybrief.com/subscribe.html): Apple Podcasts, Spotify, Amazon Music, Castbox and more.
 - [Playlist](https://www.youtube.com/playlist?list=PLWL7R2UXyniw): all episodes in order.
-- [Podcast feed](https://muse.ai/podcasts/feed/1498785053309565/a9b1cb22-4ea3-40ed-ae59-abc09d351ac4): RSS feed for podcast apps.
+- [Podcast feed](https://wowmoneybrief.com/feed.xml): RSS feed for podcast apps.
 - [PlayPrintPlay shop](https://www.etsy.com/shop/PlayPrintPlay): printable money tools featured in episodes (budget trackers, sinking funds, debt payoff).
 
 ## Facts
