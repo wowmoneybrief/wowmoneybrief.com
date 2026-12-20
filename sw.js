@@ -5,7 +5,7 @@
    - Episode audio (GitHub Releases mp3): cache on play; keep latest 2 episodes
    - Push: show notification, click deep-links into the app
 */
-const VERSION = 'wow-pwa-v2';
+const VERSION = 'wow-pwa-v3';
 const SHELL_CACHE = VERSION + '-shell';
 const PAGE_CACHE = VERSION + '-pages';
 const AUDIO_CACHE = VERSION + '-audio';
