@@ -241,30 +241,66 @@
       if (note) note.textContent = 'Push notifications inside the app are being connected. Until then, the Telegram channel posts every episode at 7am.';
       return;
     }
+    var UNSUB_ENDPOINT = PUSH_ENDPOINT.replace(/\/subscribe$/, '/unsubscribe');
+    var BLOCKED_HELP = 'Notifications are blocked for this site. To allow them: tap the lock icon (or ⋮ menu → Site controls) in your browser, open Permissions, turn Notifications on — then tap the button again.';
+
+    function setOn() {
+      btn.textContent = '7am alerts on ✓ — tap to turn off';
+      btn.disabled = false;
+      if (note) note.textContent = 'You will get one notification each morning when the new brief is ready. Tap the button again any time to turn alerts off.';
+    }
+    function setOff() {
+      btn.textContent = 'Turn on 7am alerts';
+      btn.disabled = false;
+      if (note) note.textContent = 'Alerts are off. Tap the button any time to turn them back on.';
+    }
+
+    // Reflect an existing subscription on load.
+    navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription();
+    }).then(function (sub) {
+      if (sub) setOn();
+    }).catch(function () {});
+
     btn.addEventListener('click', function () {
-      track('push-click');
-      Notification.requestPermission().then(function (perm) {
-        if (perm !== 'granted') { if (note) note.textContent = 'Notifications are off for this site in your browser settings.'; return; }
-        return navigator.serviceWorker.ready.then(function (reg) {
-          return reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (existing) {
+          if (existing) {
+            // Turn OFF: unsubscribe locally and tell the Worker to forget us.
+            track('push-unsubscribe-click');
+            var endpoint = existing.endpoint;
+            return existing.unsubscribe().then(function () {
+              return fetch(UNSUB_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ endpoint: endpoint })
+              }).catch(function () {});
+            }).then(function () {
+              track('push-unsubscribed');
+              setOff();
+            });
+          }
+          track('push-click');
+          return Notification.requestPermission().then(function (perm) {
+            if (perm !== 'granted') { if (note) note.textContent = BLOCKED_HELP; return; }
+            return reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            }).then(function (sub) {
+              return fetch(PUSH_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subscription: sub })
+              });
+            }).then(function (res) {
+              if (!res || !res.ok) throw new Error('subscribe rejected');
+              track('push-subscribed');
+              setOn();
+            });
           });
-        }).then(function (sub) {
-          return fetch(PUSH_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ subscription: sub })
-          });
-        }).then(function (res) {
-          if (!res || !res.ok) throw new Error('subscribe rejected');
-          track('push-subscribed');
-          btn.textContent = '7am alerts on ✓';
-          btn.disabled = true;
-          if (note) note.textContent = 'You will get one notification each morning when the new brief is ready.';
         });
       }).catch(function () {
-        if (note) note.textContent = 'Something went wrong turning on alerts. The Telegram channel posts every episode at 7am meanwhile.';
+        if (note) note.textContent = 'Something went wrong with alerts. The Telegram channel posts every episode at 7am meanwhile.';
       });
     });
   }
