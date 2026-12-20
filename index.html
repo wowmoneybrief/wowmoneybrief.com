@@ -100,80 +100,118 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0b2e2a;color:#f4f1e6;line-height:1.55}
-main{max-width:680px;margin:0 auto;padding:56px 22px 72px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0b2e2a;color:#f4f1e6;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:44px 22px 72px}
 h1{font-size:clamp(2rem,8vw,2.4rem);line-height:1.1;margin:0 0 8px}
-.tag{color:#e8c766;font-weight:600;letter-spacing:.02em;margin:0 0 28px}
+.tag{color:#e8c766;font-weight:600;letter-spacing:.02em;margin:0 0 14px}
+.intro{margin:0 0 6px;opacity:.92}
 a{color:#e8c766}
-.btn{display:inline-block;background:#e8c766;color:#0b2e2a;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin:6px 10px 6px 0}
+section{margin-top:40px}
+h2{font-size:1.2rem;margin:0 0 10px}
+h3{font-size:1rem;margin:20px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#e8c766;color:#0b2e2a;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px;margin:6px 8px 6px 0}
 .btn.alt{background:transparent;color:#e8c766;border:2px solid #e8c766}
-section{margin-top:36px}
-h2{font-size:1.15rem;margin:0 0 8px}
-h3{font-size:1rem;margin:18px 0 4px}
+.hero{background:linear-gradient(160deg,#14423a,#0f332d);border:1px solid #1F7A68;border-radius:18px;padding:24px 20px 20px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero .kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c9;margin:0 0 6px}
+.hero .ep-title{color:#f4f1e6;font-weight:800;font-size:clamp(1.25rem,5.2vw,1.6rem);line-height:1.3;margin:0 0 4px}
+.hero .ep-sub{opacity:.85;font-size:.95rem;margin:0 0 14px}
+.hero .listen-btn{display:flex;width:100%;margin:0 0 12px;font-size:1.05rem;padding:15px 20px}
+.hero audio{width:100%;height:54px;display:block}
+.hero .short-btn{display:flex;width:100%;margin:12px 0 0;background:transparent;color:#e8c766;border:2px solid #e8c766}
+.lbl{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;background:#123c36;border:1px solid #1F7A68;color:#f4f1e6;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.95rem}
+.chip:active{background:#1a4d44}
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.apps .btn{margin:0;flex:1 1 150px}
+.week{display:grid;gap:14px}
+.card{background:#123c36;border:1px solid #1F7A68;border-radius:16px;padding:20px}
+.card h2{margin:0 0 6px;font-size:1.12rem}
+.card p{margin:0 0 6px}
+.card .btn{margin-top:8px}
+.stay .row{display:flex;flex-wrap:wrap;gap:10px}
+.stay button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;flex:1 1 200px;background:#e8c766;color:#0b2e2a;font-weight:700;border:0;border-radius:12px;padding:13px 18px;font-size:1rem;cursor:pointer;font-family:inherit}
+.stay button.alt{background:transparent;color:#e8c766;border:2px solid #e8c766}
+.wow-push-note{font-size:.92rem;opacity:.85;margin:10px 0 0}
 .episodes{list-style:none;padding:0;margin:0}
-.episodes li{margin:0 0 10px}
-.also-on{font-size:.9rem;opacity:.85;text-align:center}
-.also-on a{color:#b8860b}
+.episodes li{margin:0 0 12px;padding:8px 14px;background:#123c36;border:1px solid #1a4d44;border-radius:12px}
+.episodes li a{display:inline-flex;align-items:center;min-height:42px;padding:4px 6px 4px 0}
+.also-on{font-size:.9rem;opacity:.85;text-align:center;margin-top:26px;line-height:2}
+.also-on a{color:#e8c766;display:inline-flex;align-items:center;min-height:40px;padding:2px 6px}
 footer{margin-top:48px;font-size:.9rem;opacity:.8}
+.contact a{display:inline-flex;align-items:center;min-height:40px;padding:2px 4px}
+.etsy-link{display:inline-flex;align-items:center;min-height:42px}
+@media (max-width:400px){main{padding:32px 16px 64px}.hero{padding:20px 16px 16px}.apps .btn{flex:1 1 130px}}
 </style>
 </head>
 <body>
 <main>
 <h1><img src="img/logo-wow.png" alt="WOW Money Brief — Singapore daily money podcast logo" width="1200" height="300" style="display:block;max-width:100%;height:auto">Singapore's daily money brief</h1>
 <p class="tag">Wealth Over Worry — a daily money brief in about seven minutes.</p>
-<p>Singapore's daily money brief, with global markets as context — in plain words, in about seven minutes.</p>
-<section>
-<h2>Bitcoin and crypto today</h2>
-<p>Hosts Ally and Jordan cover crypto, US stocks, gold and interest rates.</p>
+<p class="intro">Singapore's daily money brief, with global markets as context — in plain words, in about seven minutes.</p>
+<section class="hero" aria-label="Today's episode">
+<p class="kicker">Today&rsquo;s brief</p>
+<p class="ep-title" id="wow-ep-title">Today&rsquo;s episode — press play.</p>
+<p class="ep-sub">About seven minutes. New episode every morning around 7am Singapore time.</p>
+<a class="btn listen-btn" href="#listen">▶ Listen to today's episode</a>
+<span id="listen" style="scroll-margin-top:80px"></span><audio id="today-audio" controls preload="metadata" src="https://wow-push.wowmoneybrief.workers.dev/audio/ep-093d6c56-2216-4590-b362-585a21e3ae1b.mp3"></audio>
+<a class="btn short-btn" id="wow-short" href="https://www.youtube.com/@WOWMoneyBrief/shorts" target="_blank" rel="noopener">&#9654; Watch today&rsquo;s Short</a>
 </section>
-<section>
-<h2>STI and Singapore money news</h2>
-<p>Then the Singapore Minute: our stock market, savings yields, CPF, housing and the cost of living.</p>
+<section aria-label="Share and follow">
+<p class="lbl">Share · Follow</p>
+<div class="chips">
+<a class="chip" id="wow-share-wa" href="https://wa.me/?text=Today%27s%20WOW%20Money%20Brief%20(7%20minutes%2C%20Singapore-first)%3A%20https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">WhatsApp</a>
+<a class="chip" id="wow-share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html&text=Today%27s%20WOW%20Money%20Brief" target="_blank" rel="noopener">Telegram</a>
+<a class="chip" id="wow-share-x" href="https://twitter.com/intent/tweet?text=Today%27s%20WOW%20Money%20Brief&url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">X</a>
+<a class="chip" id="wow-follow-youtube" href="https://www.youtube.com/@WOWMoneyBrief" target="_blank" rel="noopener">YouTube</a>
+<a class="chip" id="wow-follow-spotify" href="https://open.spotify.com/show/13ciihxE96En8g5uL4Wbpd" target="_blank" rel="noopener">Spotify</a>
+<a class="chip" id="wow-follow-apple" href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946" target="_blank" rel="noopener">Apple Podcasts</a>
+<a class="chip" id="wow-follow-telegram" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Telegram channel</a>
+</div>
 </section>
-<p>Every episode ends with one practical money move you can actually do. Scenarios, never predictions — news and education only, not financial advice. New episode every morning around 7am Singapore time.</p>
-<p>
-<a class="btn" href="#listen">▶ Listen to today's episode</a>
-<a class="btn" href="https://www.youtube.com/@WOWMoneyBrief">Watch on YouTube</a>
-<a class="btn alt" href="https://wowmoneybrief.com/subscribe.html">🎙 Subscribe — podcast apps</a>
-<a class="btn alt" href="https://t.me/wowmoneybrief">✈️ Daily brief on Telegram</a>
-<a class="btn alt" href="https://www.linkedin.com/company/wowmoneybrief">in LinkedIn</a>
-<a class="btn alt" href="https://www.facebook.com/profile.php?id=61597473311646">f Facebook — daily brief</a>
-</p>
-<p>
+<section aria-label="Listen in your app">
+<p class="lbl">Listen in your app</p>
+<div class="apps">
 <a class="btn" href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946">🎧 Apple Podcasts</a>
 <a class="btn" href="https://open.spotify.com/show/13ciihxE96En8g5uL4Wbpd">🎧 Spotify</a>
 <a class="btn" href="https://music.amazon.com/podcasts/f902c1e4-7688-4975-9d3a-3bafda5dd741/wow-money-brief">🎧 Amazon Music</a>
-</p>
-<p style="text-align:center">Or press play right here — today&rsquo;s episode:<br>
-<span id="listen" style="scroll-margin-top:80px"></span><audio id="today-audio" controls preload="metadata" style="width:100%;max-width:520px;margin-top:8px" src="https://wow-push.wowmoneybrief.workers.dev/audio/ep-093d6c56-2216-4590-b362-585a21e3ae1b.mp3"></audio></p>
-<section class="wow-hub" aria-label="Today's brief hub">
-<h2>Today&rsquo;s brief, everywhere</h2>
-<p class="ep-title" id="wow-ep-title">Today&rsquo;s episode is ready above — press play.</p>
-<p class="lbl">Share today&rsquo;s brief</p>
-<div class="row">
-<a id="wow-share-wa" href="https://wa.me/?text=Today%27s%20WOW%20Money%20Brief%20(7%20minutes%2C%20Singapore-first)%3A%20https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">WhatsApp</a>
-<a id="wow-share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html&text=Today%27s%20WOW%20Money%20Brief" target="_blank" rel="noopener">Telegram</a>
-<a id="wow-share-x" href="https://twitter.com/intent/tweet?text=Today%27s%20WOW%20Money%20Brief&url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">X</a>
+<a class="btn alt" href="https://wowmoneybrief.com/subscribe.html">🎙 All podcast apps</a>
+<a class="btn alt" href="https://www.youtube.com/@WOWMoneyBrief">Watch on YouTube</a>
+<a class="btn alt" href="https://t.me/wowmoneybrief">✈️ Daily brief on Telegram</a>
+<a class="btn alt" href="https://www.linkedin.com/company/wowmoneybrief">in LinkedIn</a>
+<a class="btn alt" href="https://www.facebook.com/profile.php?id=61597473311646">f Facebook — daily brief</a>
 </div>
-<p class="lbl">Watch &amp; follow</p>
-<div class="row">
-<a id="wow-short" href="https://www.youtube.com/@WOWMoneyBrief/shorts" target="_blank" rel="noopener">&#9654; Watch today&rsquo;s Short</a>
-<a id="wow-follow-youtube" class="alt" href="https://www.youtube.com/@WOWMoneyBrief" target="_blank" rel="noopener">YouTube</a>
-<a id="wow-follow-spotify" class="alt" href="https://open.spotify.com/show/13ciihxE96En8g5uL4Wbpd" target="_blank" rel="noopener">Spotify</a>
-<a id="wow-follow-apple" class="alt" href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946" target="_blank" rel="noopener">Apple Podcasts</a>
-<a id="wow-follow-telegram" class="alt" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Telegram</a>
+</section>
+<section aria-label="This week">
+<h2>This week</h2>
+<div class="week">
+<div class="card">
+<h2>WOW Money Clinic — Mon 28 Dec, 12:30pm SGT</h2>
+<p>Our first live Money Clinic bonus: Ally and Jordan take listener money questions and work through real household money moves, step by step. Bring your question — the clinic runs on the WOW channel and Telegram.</p>
+<a class="btn" id="wow-clinic" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Join on Telegram for the clinic</a>
 </div>
-<p class="lbl">Take WOW with you</p>
+<div class="card">
+<h2>Listening? Grab the free starter</h2>
+<p>The free 2027 Money Reset Starter — a simple 4-page printable PDF to start the year calm about money. It launches on 4 January 2027: join the free email list now, confirm your email, and the PDF lands in your inbox that morning.</p>
+<a class="btn" id="wow-starter" href="https://playprintplay.com/free.html">Join the list — get it first</a>
+</div>
+</div>
+</section>
+<section class="stay" aria-label="Stay connected">
+<h2>Stay connected</h2>
 <div class="row">
 <button id="wow-install-btn" type="button">Install the WOW app — free</button>
 <button id="wow-push-btn" class="alt" type="button">Turn on 7am alerts</button>
 </div>
 <p class="wow-push-note" id="wow-push-note">The app puts today&rsquo;s brief one tap away and keeps playing offline.</p>
 </section>
-<section class="wow-card" aria-label="WOW Money Clinic">
-<h2>WOW Money Clinic — Mon 28 Dec, 12:30pm SGT</h2>
-<p>Our first live Money Clinic bonus: Ally and Jordan take listener money questions and work through real household money moves, step by step. Bring your question — the clinic runs on the WOW channel and Telegram.</p>
-<a class="btn" id="wow-clinic" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Join on Telegram for the clinic</a>
+<section>
+<h2>What you&rsquo;ll hear</h2>
+<h3>Bitcoin and crypto today</h3>
+<p>Hosts Ally and Jordan cover crypto, US stocks, gold and interest rates.</p>
+<h3>STI and Singapore money news</h3>
+<p>Then the Singapore Minute: our stock market, savings yields, CPF, housing and the cost of living.</p>
+<p>Every episode ends with one practical money move you can actually do. Scenarios, never predictions — news and education only, not financial advice. New episode every morning around 7am Singapore time.</p>
 </section>
 <section>
 <h2>Latest episodes</h2>
@@ -186,11 +224,6 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 <li><a href="https://www.youtube.com/watch?v=lnZ0MLJvQLE&list=PLWL7R2UXyniw">Christmas Without the January Regret: Sinking Funds — Special (15 Dec 2026)</a> · <a href="https://wowmoneybrief.com/episodes.html#ep-2026-12-15">Notes</a></li>
 <li><a href="https://www.youtube.com/watch?v=_4OLFOZ_wdk&list=PLWL7R2UXyniw">Oil Prices Slip as Oracle Rallies (14 Dec 2026)</a> · <a href="https://wowmoneybrief.com/episodes.html#ep-2026-12-14">Notes</a></li>
 </ul>
-</section>
-<section>
-<h2>Listening? Grab the free starter</h2>
-<p>The free 2027 Money Reset Starter — a simple 4-page printable PDF to start the year calm about money. It launches on 4 January 2027: join the free email list now, confirm your email, and the PDF lands in your inbox that morning.</p>
-<p><a class="btn" id="wow-starter" href="https://playprintplay.com/free.html">Join the list — get it first</a></p>
 </section>
 <p class="also-on">Also on
 <a href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946">Apple Podcasts</a> ·
@@ -205,7 +238,7 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 <h2>One money move a day</h2>
 <p>Each episode ends with one money move — and our PlayPrintPlay shop has printable PDFs that pair with these moves: budget trackers, debt payoff and sinking-funds planners, and savings challenges that make progress visible.</p>
 <p>Shopping for a child you love? There's also a personalized printable storybook (PDF — print at home, nothing is posted) that teaches kids to save, spend and share — with them as the hero.</p>
-<p><a href="https://www.etsy.com/shop/PlayPrintPlay">PlayPrintPlay on Etsy</a></p>
+<p><a class="etsy-link" href="https://www.etsy.com/shop/PlayPrintPlay">PlayPrintPlay on Etsy</a></p>
 </section>
 <section>
 <h2>Questions, answered</h2>
@@ -224,7 +257,7 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 </section>
 <section>
 <h2>Contact</h2>
-<p><a href="mailto:hello@wowmoneybrief.com">hello@wowmoneybrief.com</a> · <a href="https://t.me/wowmoneybrief">Telegram: @wowmoneybrief</a> · <a href="https://www.linkedin.com/company/wowmoneybrief">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=61597473311646">Facebook</a></p>
+<p class="contact"><a href="mailto:hello@wowmoneybrief.com">hello@wowmoneybrief.com</a> · <a href="https://t.me/wowmoneybrief">Telegram: @wowmoneybrief</a> · <a href="https://www.linkedin.com/company/wowmoneybrief">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=61597473311646">Facebook</a></p>
 </section>
 </main>
 <script>
