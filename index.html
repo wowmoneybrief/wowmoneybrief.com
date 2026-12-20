@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://wowmoneybrief.com/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<meta name="theme-color" content="#0b2e2a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WOW">
+<link rel="stylesheet" href="/pwa.css">
+<script data-goatcounter="https://wowmoneybrief.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WOW Money Brief">
 <meta property="og:title" content="WOW Money Brief — Singapore's Daily Money Brief | Bitcoin, STI, T-Bills & Money Tips">
@@ -136,6 +146,35 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 </p>
 <p style="text-align:center">Or press play right here — today&rsquo;s episode:<br>
 <span id="listen" style="scroll-margin-top:80px"></span><audio id="today-audio" controls preload="metadata" style="width:100%;max-width:520px;margin-top:8px" src="https://github.com/wowmoneybrief/wowmoneybrief.com/releases/download/audio-2026/ep-093d6c56-2216-4590-b362-585a21e3ae1b.mp3"></audio></p>
+<section class="wow-hub" aria-label="Today's brief hub">
+<h2>Today&rsquo;s brief, everywhere</h2>
+<p class="ep-title" id="wow-ep-title">Today&rsquo;s episode is ready above — press play.</p>
+<p class="lbl">Share today&rsquo;s brief</p>
+<div class="row">
+<a id="wow-share-wa" href="https://wa.me/?text=Today%27s%20WOW%20Money%20Brief%20(7%20minutes%2C%20Singapore-first)%3A%20https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">WhatsApp</a>
+<a id="wow-share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html&text=Today%27s%20WOW%20Money%20Brief" target="_blank" rel="noopener">Telegram</a>
+<a id="wow-share-x" href="https://twitter.com/intent/tweet?text=Today%27s%20WOW%20Money%20Brief&url=https%3A%2F%2Fwowmoneybrief.com%2Fepisodes.html" target="_blank" rel="noopener">X</a>
+</div>
+<p class="lbl">Watch &amp; follow</p>
+<div class="row">
+<a id="wow-short" href="https://www.youtube.com/@WOWMoneyBrief/shorts" target="_blank" rel="noopener">&#9654; Watch today&rsquo;s Short</a>
+<a id="wow-follow-youtube" class="alt" href="https://www.youtube.com/@WOWMoneyBrief" target="_blank" rel="noopener">YouTube</a>
+<a id="wow-follow-spotify" class="alt" href="https://open.spotify.com/show/13ciihxE96En8g5uL4Wbpd" target="_blank" rel="noopener">Spotify</a>
+<a id="wow-follow-apple" class="alt" href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946" target="_blank" rel="noopener">Apple Podcasts</a>
+<a id="wow-follow-telegram" class="alt" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Telegram</a>
+</div>
+<p class="lbl">Take WOW with you</p>
+<div class="row">
+<button id="wow-install-btn" type="button">Install the WOW app — free</button>
+<button id="wow-push-btn" class="alt" type="button">Turn on 7am alerts</button>
+</div>
+<p class="wow-push-note" id="wow-push-note">The app puts today&rsquo;s brief one tap away and keeps playing offline.</p>
+</section>
+<section class="wow-card" aria-label="WOW Money Clinic">
+<h2>WOW Money Clinic — Mon 28 Dec, 12:30pm SGT</h2>
+<p>Our first live Money Clinic bonus: Ally and Jordan take listener money questions and work through real household money moves, step by step. Bring your question — the clinic runs on the WOW channel and Telegram.</p>
+<a class="btn" id="wow-clinic" href="https://t.me/wowmoneybrief" target="_blank" rel="noopener">Join on Telegram for the clinic</a>
+</section>
 <section>
 <h2>Latest episodes</h2>
 <ul class="episodes">
@@ -151,7 +190,7 @@ footer{margin-top:48px;font-size:.9rem;opacity:.8}
 <section>
 <h2>Listening? Grab the free starter</h2>
 <p>The free 2027 Money Reset Starter — a simple 4-page printable PDF to start the year calm about money. It launches on 4 January 2027: join the free email list now, confirm your email, and the PDF lands in your inbox that morning.</p>
-<p><a class="btn" href="https://playprintplay.com/free.html">Join the list — get it first</a></p>
+<p><a class="btn" id="wow-starter" href="https://playprintplay.com/free.html">Join the list — get it first</a></p>
 </section>
 <p class="also-on">Also on
 <a href="https://podcasts.apple.com/us/podcast/wow-money-brief/id6840591946">Apple Podcasts</a> ·
@@ -195,5 +234,6 @@ document.addEventListener('DOMContentLoaded',function(){
   if(b&&a){b.addEventListener('click',function(){a.play().catch(function(){});});}
 });
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>
