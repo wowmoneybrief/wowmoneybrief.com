@@ -9,7 +9,7 @@
   'use strict';
 
   var GOATCOUNTER_CODE = 'wowmoneybrief';
-  var PUSH_ENDPOINT = ''; // set to the subscription-collection endpoint URL when live
+  var PUSH_ENDPOINT = 'https://wow-push.wowmoneybrief.workers.dev/subscribe'; // Cloudflare Worker wow-push (Route 1, live 20 Dec 2026)
   var VAPID_PUBLIC_KEY = 'BOPG8ovqsiBPKyAvrOIkwYJCzZn7lVlVoiMF2pxHO0VLKYy2nlzLCQmUr3_lbriAgwk73i45Zbse8ywlykP1XOY';
   var DISMISS_KEY = 'wow-install-dismissed';
   var DISMISS_DAYS = 14;
@@ -256,7 +256,8 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ subscription: sub })
           });
-        }).then(function () {
+        }).then(function (res) {
+          if (!res || !res.ok) throw new Error('subscribe rejected');
           track('push-subscribed');
           btn.textContent = '7am alerts on ✓';
           btn.disabled = true;
