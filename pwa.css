@@ -1,0 +1,29 @@
+/* WOW Money Brief PWA styles — install banner, hub cards, push prompt */
+.wow-install-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#123c36;color:#f4f1e6;border:1px solid #e8c766;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.45);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wow-install-banner img{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+.wow-install-banner .txt{flex:1 1 auto;font-size:.92rem;line-height:1.4}
+.wow-install-banner .txt strong{display:block;font-size:1rem}
+.wow-install-banner .acts{display:flex;gap:8px;flex:0 0 auto}
+.wow-install-banner button{border:0;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer;font-size:.9rem}
+.wow-install-banner .go{background:#e8c766;color:#0b2e2a}
+.wow-install-banner .no{background:transparent;color:#f4f1e6;border:1px solid rgba(244,241,230,.5)}
+@media (max-width:400px){.wow-install-banner{flex-wrap:wrap}.wow-install-banner .acts{width:100%}.wow-install-banner .acts button{flex:1}}
+
+.wow-ios-guide{position:fixed;inset:0;z-index:10000;background:rgba(4,20,17,.72);display:flex;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wow-ios-card{background:#123c36;color:#f4f1e6;border:1px solid #e8c766;border-radius:16px 16px 0 0;max-width:520px;width:100%;padding:22px 20px 26px;max-height:88vh;overflow:auto}
+.wow-ios-card h3{margin:0 0 6px;font-size:1.15rem}
+.wow-ios-card ol{margin:10px 0;padding-left:22px;line-height:1.6}
+.wow-ios-card .share-ico{display:inline-block;vertical-align:-3px}
+.wow-ios-card button{background:#e8c766;color:#0b2e2a;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:8px}
+
+.wow-hub{background:#123c36;border:1px solid #1F7A68;border-radius:14px;padding:18px;margin:26px 0}
+.wow-hub h2{margin:0 0 4px}
+.wow-hub .ep-title{color:#e8c766;font-weight:700;margin:0 0 12px}
+.wow-hub .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wow-hub .row a,.wow-hub .row button{display:inline-block;background:#e8c766;color:#0b2e2a;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-size:.95rem}
+.wow-hub .row a.alt,.wow-hub .row button.alt{background:transparent;color:#e8c766;border:2px solid #e8c766}
+.wow-hub .lbl{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;opacity:.8;margin:14px 0 2px}
+.wow-card{background:#123c36;border:1px solid #1F7A68;border-radius:14px;padding:18px;margin:18px 0}
+.wow-card h2{margin:0 0 6px}
+.wow-card .btn{display:inline-block;background:#e8c766;color:#0b2e2a;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;margin-top:8px}
+.wow-push-note{font-size:.9rem;opacity:.85}
