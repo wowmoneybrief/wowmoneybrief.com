@@ -5,7 +5,7 @@
    - Episode audio (GitHub Releases mp3): cache on play; keep latest 2 episodes
    - Push: show notification, click deep-links into the app
 */
-const VERSION = 'wow-pwa-v1';
+const VERSION = 'wow-pwa-v2';
 const SHELL_CACHE = VERSION + '-shell';
 const PAGE_CACHE = VERSION + '-pages';
 const AUDIO_CACHE = VERSION + '-audio';
@@ -191,6 +191,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin === self.location.origin && url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) {
+    event.respondWith(sameOriginAudio(request));
+    return;
+  }
+  // Cloudflare audio proxy (Route 1, 20 Dec 2026): CORS-readable, so the
+  // same cache-first + 206 slicing as same-origin audio applies.
+  if (url.hostname === 'wow-push.wowmoneybrief.workers.dev' && url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) {
     event.respondWith(sameOriginAudio(request));
     return;
   }
