@@ -175,12 +175,10 @@
       var shareUrl = encodeURIComponent(pageUrl);
       setHref('wow-share-wa', 'https://wa.me/?text=' + shareText + shareUrl);
       setHref('wow-share-tg', 'https://t.me/share/url?url=' + shareUrl + '&text=' + shareText);
-      setHref('wow-share-x', 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl);
     }).catch(function () { /* static fallback links already in place */ });
 
     bindTrack('wow-share-wa', 'share-whatsapp');
     bindTrack('wow-share-tg', 'share-telegram');
-    bindTrack('wow-share-x', 'share-x');
     bindTrack('wow-short', 'short-click');
   }
   function setHref(id, href) { var el = document.getElementById(id); if (el) el.href = href; }
